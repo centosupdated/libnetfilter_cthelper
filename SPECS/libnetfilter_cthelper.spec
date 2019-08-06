@@ -1,6 +1,6 @@
 Name:           libnetfilter_cthelper
 Version:        1.0.0
-Release:        9%{?dist}
+Release:        10%{?dist}
 Summary:        User-space infrastructure for connection tracking helpers
 Group:          System Environment/Libraries
 License:        GPLv2
@@ -9,6 +9,7 @@ Source0:        http://www.netfilter.org/projects/libnetfilter_cthelper/files/li
 BuildRequires:  libmnl-devel >= 1.0.0, pkgconfig, kernel-headers
 
 Patch1:		libnetfilter_cthelper-1.0.0-cleanup.patch
+Patch2:		0002-examples-fix-double-free-in-nftc-helper-add.patch
 
 %description
 This library provides the infrastructure for the user-space helper
@@ -28,6 +29,7 @@ developing applications that use %{name}.
 %prep
 %setup -q
 %patch1 -p1
+%patch2 -p1
 
 %build
 %configure --disable-static
@@ -52,6 +54,9 @@ find $RPM_BUILD_ROOT -type f -name '*.la' -exec rm -f {} ';'
 %{_libdir}/*.so
 
 %changelog
+* Mon Mar 11 2019 Phil Sutter - 1.0.0-10
+- Resolves: rhbz#1256215 - double free happened when nfct_helper_free() [...]
+
 * Mon Jul 25 2016 Paul Wouters <pwouters@redhat.com> - 1.0.0-9
 - Resolves: rhbz#1252344 Use after free in nfct_helper_free
 
