@@ -1,6 +1,6 @@
 Name:           libnetfilter_cthelper
 Version:        1.0.0
-Release:        10%{?dist}.1
+Release:        11%{?dist}
 Summary:        User-space infrastructure for connection tracking helpers
 Group:          System Environment/Libraries
 License:        GPLv2
@@ -54,7 +54,7 @@ find $RPM_BUILD_ROOT -type f -name '*.la' -exec rm -f {} ';'
 %{_libdir}/*.so
 
 %changelog
-* Fri Sep 06 2019 Phil Sutter <psutter@redhat.com> - 1.0.0-10.1
+* Fri Sep 06 2019 Phil Sutter <psutter@redhat.com> - 1.0.0-11
 - Rebuild for inclusion into s390x.
 
 * Mon Mar 11 2019 Phil Sutter - 1.0.0-10
