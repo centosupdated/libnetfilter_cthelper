@@ -1,6 +1,6 @@
 Name:           libnetfilter_cthelper
 Version:        1.0.0
-Release:        13%{?dist}
+Release:        15%{?dist}
 Summary:        User-space infrastructure for connection tracking helpers
 Group:          System Environment/Libraries
 License:        GPLv2
@@ -8,6 +8,16 @@ URL:            http://www.netfilter.org/projects/libnetfilter_cthelper/index.ht
 Source0:        http://www.netfilter.org/projects/libnetfilter_cthelper/files/libnetfilter_cthelper-%{version}.tar.bz2
 BuildRequires:  libmnl-devel >= 1.0.0, pkgconfig, kernel-headers
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
+
+Patch1: 0001-build-resolve-automake-1.12-warnings.patch
+Patch2: 0002-Update-.gitignore.patch
+Patch3: 0003-configure-uclinux-is-also-linux.patch
+Patch4: 0004-src-fix-use-after-free.patch
+Patch5: 0005-include-Sync-with-kernel-headers.patch
+Patch6: 0006-Use-__EXPORTED-rather-than-EXPORT_SYMBOL.patch
+Patch7: 0007-examples-fix-double-free-in-nftc-helper-add.patch
+Patch8: 0008-examples-kill-the-invalid-argument-error-in-nftc-hel.patch
+Patch9: 0009-src-fix-incorrect-building-and-parsing-of-the-NFCTH_.patch
 
 %description
 This library provides the infrastructure for the user-space helper
@@ -25,7 +35,7 @@ The %{name}-devel package contains libraries and header files for
 developing applications that use %{name}.
 
 %prep
-%setup -q
+%autosetup -p1
 
 %build
 %configure --disable-static
@@ -51,6 +61,12 @@ find $RPM_BUILD_ROOT -type f -name '*.la' -exec rm -f {} ';'
 %{_libdir}/*.so
 
 %changelog
+* Thu Oct 24 2019 Phil Sutter <psutter@redhat.com> - 1.0.0-15
+- Rebuild for added CI tests
+
+* Thu Oct 24 2019 Phil Sutter <psutter@redhat.com> - 1.0.0-14
+- Add missing backports from upstream
+
 * Wed Feb 07 2018 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.0-13
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
 
